@@ -1,6 +1,8 @@
 This describes how to configure PyCharm and set up a new Fusion 360 project.
 
-1. Install PyCharm 2019.2 or later
+**Note: An add-in is now required to be installed in Fusion for debugging/running to work. See [here](https://github.com/JesusFreke/fusion_idea_addin/wiki/Installing-the-add-in-in-Fusion-360) for more information.**
+
+1. Install PyCharm 2019.3.3 or later
 1. Open PyCharm, and on the welcome screen select Configure (bottom right corner)->Plugins
 1. Click on the "Marketplace" tab and search for "Fusion 360 Scripting" and install the plugin
 1. Once installed, restart PyCharm to activate the changes
@@ -11,32 +13,38 @@ This describes how to configure PyCharm and set up a new Fusion 360 project.
     1. Select the "Existing interpreter" option
     1. Press the three dots next to the "Interpreter" option
     1. In the "Add Python Interpreter" dialog
-        1. Select the "System Interpreter" option
-        1. In the Interpreter field, select the python executable that is bundled with Fusion 360. It will be at a path like `C:\Users\<user>\AppData\Local\Autodesk\webdeploy\production\<guid>\Python\python.exe`. There may be multiple guid folders under Autodesk\webdeploy\production. You'll have to search through them to find the current one. Typically only 1 will have Python\python.exe, the rest will be empty or mostly empty.
+        1. Select the "Fusion 360 Python SDK" option on the left.
+        1. Ensure the Interpreter field is properly populated with the path to the Python interpreter that is bundled with Fusion 360.
         1. Click "OK" to create the new interpreter
     1. Click on the "Create" button at the bottom of the dialog
 1. The main PyCharm interface should open with your new project
 1. Go to File->Settings->Languages & Frameworks->Fusion 360 and check the "Fusion 360 Support Enabled" checkbox.
-1. Ensure the "Fusion 360 Executable" field is properly populated. It should be the path to the Fusion360.exe executable.
+1. Ensure the "Fusion 360 Executable" field is properly populated with the path to the Fusion360.exe executable.
 1. Click "OK" to apply the changes and exit the settings screen.
 1. In the "Project" pane on the left, right click on the project folder and select "New->Python File" and enter a filename. For example "helloworld.py"
-1. Copy and paste the following script
-    
+1. Copy and paste the following script:
     ```python
-       import adsk.core, adsk.fusion
-
-       def run(_):
-         print("hello world")
+    import adsk.core, adsk.fusion
+ 
+    def run(_):
+        print("hello world\n")
     ```
 1. Start Fusion 360 if it hasn't already started
+1. Install the fusion_idea_addin in Fusion 360 ([instructions](https://github.com/JesusFreke/fusion_idea_addin/wiki/Installing-the-add-in-in-Fusion-360))
 1. Right click in the editor pane in pycharm, and select "Debug in Fusion 360" from the context menu
+1. In order to prevent arbitrary programs from launching scripts in Fusion 360, you must confirm the initial
+attempt to run/debug a script. Fusion 360 will show a dialog asking for a hash of PyCharm's public key.
+![image](https://user-images.githubusercontent.com/106383/79055583-f75bf880-7c02-11ea-8297-517d77dd4959.png)
+1. Copy the public key hash from PyCharm's console and enter it in the dialog.
+![image](https://user-images.githubusercontent.com/106383/79055858-355a1c00-7c05-11ea-818f-31222cd60592.png)
 1. The script should run in Fusion 360, and you should see output similar to the following in the "Console" pane
-```
-C:\Users\<User>\AppData\Local\Autodesk\webdeploy\production\<guid>\Python\python.exe C:\Users\<user>\.PyCharmCE2019.2\config\plugins\fusion_idea\scripts\inject.py --script C:\Users\<user>\projects\untitled\helloworld.py --pid 16308 --debug 1 --port 62617
-Connected to pydev debugger (build 192.6817.19)
-Attach finished successfully.
-hello world
+    ```
+    Public key hash: 60DDDD8629935CB98BEF1FA8A4EA20966D2D323E
+    Attaching to Fusion 360 process with PID=20972
+    Connected to pydev debugger (build 201.6668.115)
+    hello world
 
-Process finished with exit code 0
-Server stopped.
-```
+    Server stopped.
+    ```
+1. Now add a breakproint on the `print("hello world\n")` line, right click and select `Debug in Fusion 360`
+2. The script should immediately start in Fusion 360, and PyCharm should enter debug, with execution paused at the breakpoint. At this point, you can debug as per usual. 
