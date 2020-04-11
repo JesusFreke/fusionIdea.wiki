@@ -47,4 +47,4 @@ attempt to run/debug a script. Fusion 360 will show a dialog asking for a hash o
     Server stopped.
     ```
 1. Now add a breakproint on the `print("hello world\n")` line, right click and select `Debug in Fusion 360`
-2. The script should immediately start in Fusion 360, and PyCharm should enter debug, with execution paused at the breakpoint. At this point, you can debug as per usual. 
+1. The script should immediately start in Fusion 360 and PyCharm should enter debug mode, with execution paused at the breakpoint. At this point, you can debug as per usual. 
