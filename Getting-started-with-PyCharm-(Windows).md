@@ -2,19 +2,19 @@ This describes how to configure PyCharm and set up a new Fusion 360 project.
 
 **Note: An add-in is now required to be installed in Fusion for debugging/running to work. See [here](https://github.com/JesusFreke/fusion_idea_addin/wiki/Installing-the-add-in-in-Fusion-360) for more information.**
 
-1. Install PyCharm 2019.3.3 or later
+1. Install PyCharm 2021.3.2 or later
 1. Open PyCharm, and on the welcome screen select Configure (bottom right corner)->Plugins
 1. Click on the "Marketplace" tab and search for "Fusion 360 Scripting" and install the plugin
 1. Once installed, restart PyCharm to activate the changes
-1. Once it restarts, on the PyCharm welcome screen, choose "Create New Project"
+1. Once it restarts, on the PyCharm welcome screen, choose "New Project"
 1. On the "new project" screen:
     1. Enter the path where you want the new project created
     1. Expand the "Project Interpreter" drop down
-    1. Select the "Existing interpreter" option
+    1. Select the "Previously configured interpreter" option
     1. Press the three dots next to the "Interpreter" option
     1. In the "Add Python Interpreter" dialog
         1. Select the "Fusion 360 Python SDK" option on the left.
-        1. Ensure the Interpreter field is properly populated with the path to the Python interpreter that is bundled with Fusion 360.
+        1. Ensure the Interpreter field is properly populated with the path to the Python interpreter that is bundled with Fusion 360 (it should auto-detect the correct path automatically)
         1. Click "OK" to create the new interpreter
     1. Click on the "Create" button at the bottom of the dialog
 1. The main PyCharm interface should open with your new project
@@ -31,7 +31,8 @@ This describes how to configure PyCharm and set up a new Fusion 360 project.
     ```
 1. Start Fusion 360 if it hasn't already started
 1. Install the fusion_idea_addin in Fusion 360 ([instructions](https://github.com/JesusFreke/fusion_idea_addin/wiki/Installing-the-add-in-in-Fusion-360))
-1. Right click in the editor pane in pycharm, and select "Debug in Fusion 360" from the context menu
+1. Right click in the editor pane in pycharm, and select "Debug in Fusion 360" from the context menu (it may be under the "More Run/Debug" entry)
+1. If you get an error like `Cannot run [project] on '<default>'`, look for the run configuration dropdown in the toolbar. Expand that toolbar and select the fusion process from the list of execution targets.
 1. In order to prevent arbitrary programs from launching scripts in Fusion 360, you must confirm the initial
 attempt to run/debug a script. Fusion 360 will show a dialog asking for a hash of PyCharm's public key.
 ![image](https://user-images.githubusercontent.com/106383/79055583-f75bf880-7c02-11ea-8297-517d77dd4959.png)
