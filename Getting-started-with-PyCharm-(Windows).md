@@ -11,10 +11,10 @@ This describes how to configure PyCharm and set up a new Fusion 360 project.
     1. Enter the path where you want the new project created
     1. Expand the "Project Interpreter" drop down
     1. Select the "Previously configured interpreter" option
-    1. Press the three dots next to the "Interpreter" option
+    1. Press the "Add Interpreter" dropdown next to the "Interpreter" option and select "Add Local Interpreter"
     1. In the "Add Python Interpreter" dialog
-        1. Select the "Fusion 360 Python SDK" option on the left.
-        1. Ensure the Interpreter field is properly populated with the path to the Python interpreter that is bundled with Fusion 360 (it should auto-detect the correct path automatically)
+        1. Select the "System Interpreter" option on the left.
+        1. Expand the "Interpreter" drop down, and choose the interpreter with the orange 'F' (Fusion) icon. The path should be located in the local Fusion 360 installation directory
         1. Click "OK" to create the new interpreter
     1. Click on the "Create" button at the bottom of the dialog
 1. The main PyCharm interface should open with your new project
